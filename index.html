@@ -1,0 +1,1353 @@
+
+<!DOCTYPE html>
+<html>
+
+<!-- ===================== [A1] HEAD ===================== -->
+<head>
+<title>Vocab Pro MAX+ 🔥</title>
+
+<!-- Firebase -->
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+
+<!-- ===================== [A2] CSS ===================== -->
+
+
+<style>
+/* ================= DESKTOP REAL SPLIT ================= */
+
+
+
+
+.desktopSplit{
+  display:block;
+}
+
+@media(min-width:1000px){
+
+  .desktopSplit{
+    display:flex;
+    gap:30px;
+    align-items:flex-start;
+  }
+
+  .leftPanel{
+    width:50%;
+  }
+
+  .rightPanel{
+    width:50%;
+    position:sticky;
+    top:20px;
+  }
+
+}
+
+@media(max-width:999px){
+
+  .desktopSplit{
+    display:block;
+  }
+
+  .leftPanel,
+  .rightPanel{
+    width:100%;
+  }
+
+}
+
+/* MOBILE AUTO NORMAL */
+@media(max-width:999px){
+
+  .leftPanel,
+  .rightPanel{
+    width:100%;
+  }
+
+  .rightPanel{
+    margin-top:20px;
+  }
+
+}
+
+/* 🔥 FIX BROKEN DESKTOP LAYOUT */
+
+#appPage{
+  width:100%;
+}
+
+#appPage input,
+#appPage select,
+#appPage button,
+#appPage .box,
+#appPage h3,
+#appPage h4,
+#appPage .progress{
+  display:block;
+  width:100%;
+}
+
+.leftPanel > *{
+  width:100%;
+}
+
+/* CONTAINER FIX */
+.container{
+  width:100%;
+  max-width:1600px;
+  margin:auto;
+  padding:20px;
+}
+
+/* ================= PREMIUM UI ADD ================= */
+
+/* 🔥 Gradient Animated Background (FIXED) */
+body{
+  margin:0;
+  font-family:'Segoe UI',sans-serif;
+  color:white;
+  transition:.3s;
+  background: linear-gradient(-45deg,#1f1c2c,#928dab,#1f1c2c,#ff7a18);
+  background-size: 400% 400%;
+  animation: gradientMove 10s ease infinite;
+}
+
+@keyframes gradientMove{
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+
+/* ✨ Glass Card (MERGED + FIXED) */
+.box{
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(10px);
+  border-radius:15px;
+  padding:15px;
+  margin-top:15px;
+  transition: all 0.3s ease;
+}
+
+.box:hover{
+  transform: translateY(-5px) scale(1.02);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+}
+
+/* 🎯 Input Glow Effect */
+input,select{
+  width:100%;
+  padding:12px;
+  margin-top:10px;
+  border:none;
+  border-radius:10px;
+}
+
+input:focus, select:focus{
+  outline:none;
+  box-shadow: 0 0 10px rgba(0,255,200,0.7);
+  transform: scale(1.02);
+}
+
+/* 💎 Button Animation */
+button{
+  width:100%;
+  padding:12px;
+  margin-top:10px;
+  border:none;
+  border-radius:12px;
+  font-weight:bold;
+  cursor:pointer;
+  background: linear-gradient(45deg,#ff7a18,#ffb347);
+  transition: all 0.25s ease;
+}
+
+button:hover{
+  transform: scale(1.05);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+}
+
+button:active{
+  transform: scale(0.95);
+}
+
+#revBtn,#quizBtn{
+  background: linear-gradient(45deg,#00c6ff,#0072ff);
+  color:white;
+}
+
+/* ✨ Login Box Upgrade */
+#loginPage{
+  background: rgba(255,255,255,0.05);
+  padding:20px;
+  border-radius:15px;
+  backdrop-filter: blur(10px);
+  animation: fadeIn 1s ease;
+}
+
+@keyframes fadeIn{
+  from{opacity:0; transform: translateY(20px);}
+  to{opacity:1; transform: translateY(0);}
+}
+
+/* SPLASH SCREEN */
+#splashScreen{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background: linear-gradient(135deg,#1f1c2c,#928dab);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  z-index:9999;
+}
+
+#splashScreen h1{
+  font-size:28px;
+  margin-bottom:10px;
+}
+
+#splashScreen p{
+  opacity:0.8;
+}
+
+*{ box-sizing:border-box; }
+
+.dark{ background:#0f0f0f; }
+
+.container{
+  width:100%;
+  max-width:1400px;
+  margin:auto;
+  padding:20px;
+}
+
+h1{
+  text-align:center;
+  margin-bottom:20px;
+}
+
+.progress{
+  height:10px;
+  background:#444;
+  border-radius:10px;
+  overflow:hidden;
+  margin-top:10px;
+}
+
+.progress div{
+  height:100%;
+  background: linear-gradient(90deg,#00ff9d,#00c3ff);
+  width:0%;
+}
+
+.hidden{ display:none; }
+
+/* 🔒 Stop animation after login */
+.stop-animation{
+  animation: none !important;
+  background: linear-gradient(135deg,#1f1c2c,#928dab) !important;
+}
+
+
+/* ================= MENU ================= */
+
+#menuBtn{
+ position:fixed;
+ top:20px;
+ right:20px;
+ width:55px;
+ height:55px;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ font-size:28px;
+ background:rgba(0,0,0,.75);
+ color:white;
+ border-radius:16px;
+ z-index:99999;
+ cursor:pointer;
+ backdrop-filter:blur(10px);
+ box-shadow:0 10px 30px rgba(0,0,0,.35);
+}
+
+/* OVERLAY */
+#menuOverlay{
+ position:fixed;
+ inset:0;
+ background:rgba(0,0,0,.6);
+ backdrop-filter:blur(5px);
+ z-index:99998;
+}
+
+/* SIDE MENU */
+#sideMenu{
+ position:fixed;
+ top:0;
+ right:0;
+ width:320px;
+ height:100%;
+ background:#111827;
+ padding:25px;
+ overflow-y:auto;
+ z-index:100000;
+ box-shadow:-10px 0 40px rgba(0,0,0,.45);
+ border-left:1px solid rgba(255,255,255,.08);
+}
+
+/* HIDDEN */
+.hidden{
+ display:none !important;
+}
+
+#toast{
+position:fixed;
+top:20px;
+right:20px;
+padding:15px 18px;
+background:#111827;
+color:#fff;
+border-radius:12px;
+z-index:999999;
+display:none;
+max-width:300px;
+box-shadow:0 10px 25px rgba(0,0,0,.4);
+font-weight:bold;
+}
+
+.word-card{
+padding:15px;
+border-radius:16px;
+background:#0f172a;
+margin-top:12px;
+line-height:1.7;
+border:1px solid rgba(255,255,255,.08);
+}
+
+
+/* ================= LOGIN PREMIUM ================= */
+
+.loginSplit{
+ display:flex;
+ min-height:100vh;
+}
+
+/* LEFT SIDE */
+.loginLeft{
+ width:50%;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ padding:40px;
+ background:#f8fafc;
+ color:#111;
+}
+
+/* CARD */
+.loginCard{
+ width:100%;
+ max-width:450px;
+}
+
+.loginCard h1{
+ color:#6d5dfc;
+ margin-bottom:20px;
+}
+
+.loginCard h2{
+ margin-bottom:10px;
+}
+
+.subText{
+ color:#666;
+ margin-bottom:25px;
+}
+
+.authTabs{
+ display:flex;
+ gap:10px;
+ margin-bottom:20px;
+}
+
+.authTabs button{
+ background:#eee;
+ color:#111;
+}
+
+.showPass{
+ margin-top:10px;
+ color:#555;
+ cursor:pointer;
+}
+
+.divider{
+ text-align:center;
+ margin:20px 0;
+ color:#777;
+}
+
+.googleBtn{
+ background:#fff;
+ color:#111;
+ border:1px solid #ddd;
+}
+
+/* RIGHT SIDE */
+.loginRight{
+ width:50%;
+ position:relative;
+
+ background:
+ linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,.35)),
+ url('https://images.unsplash.com/photo-1649972904349-6e44c42644a7?q=80&w=1400&auto=format&fit=crop');
+
+ background-size:cover;
+ background-position:center;
+
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ padding:50px;
+}
+
+/* CONTENT */
+.loginContent{
+ position:relative;
+ z-index:2;
+ max-width:450px;
+}
+
+.loginContent h1{
+ font-size:42px;
+ margin-bottom:20px;
+}
+
+.loginContent p{
+ line-height:1.8;
+ margin-bottom:30px;
+}
+
+/* FEATURE BOX */
+.featureBox{
+ background:rgba(255,255,255,.15);
+ backdrop-filter:blur(10px);
+ padding:18px;
+ border-radius:16px;
+ margin-top:15px;
+ font-size:18px;
+}
+
+/* MOBILE */
+@media(max-width:900px){
+
+ .loginRight{
+  display:none;
+ }
+
+ .loginLeft{
+  width:100%;
+ }
+
+ .loginSplit{
+  flex-direction:column;
+ }
+}
+
+</style>
+
+<!-- ===================== [B1] BODY ===================== -->
+<body>
+<div id="toast"></div>
+
+
+<!-- ===================== [S1] SPLASH SCREEN ===================== -->
+<div id="splashScreen">
+  <h1>📘 Vocab Pro MAX+</h1>
+  <p>Loading...</p>
+</div>
+
+<!-- 🔥 MENU BUTTON -->
+<div id="menuBtn" class="hidden" onclick="toggleMenu()">☰</div>
+
+<!-- MENU OVERLAY -->
+<div id="menuOverlay" class="hidden" onclick="toggleMenu()"></div>
+
+<div id="sideMenu" class="hidden">
+
+
+  <h3>⚙ Settings</h3>
+
+
+<!-- BACKUP -->
+<button onclick="setBackupFrequency('daily')">📅 Daily Backup</button>
+<button onclick="setBackupFrequency('weekly')">📆 Weekly Backup</button>
+<button onclick="setBackupFrequency('monthly')">🗓 Monthly Backup</button>
+
+<button onclick="restoreLatestBackup()">🔄 Restore</button>
+<button onclick="showBackupHistory()">📊 History</button>
+
+
+  <button onclick="openSettings()">Settings</button>
+  <button onclick="startGuide()">📘 App Guide</button>
+  <button onclick="deleteAccount()">❌ Delete Account</button>
+</div>
+
+
+<div class="container">
+
+<!-- ================= APP PAGE ================= -->
+<div id="appPage" class="hidden">
+
+<div class="desktopSplit">
+
+<!-- ================= LEFT PANEL ================= -->
+<div class="leftPanel">
+
+<h1>📘 Vocab Pro MAX+</h1>
+
+<button onclick="logout()">Logout</button>
+<button onclick="toggleDark()">🌙 Dark</button>
+
+<h3 id="user"></h3>
+
+<h4 id="streak">🔥 Streak: 0</h4>
+<h4 id="xp">⭐ XP: 0</h4>
+<h4 id="totalStats">
+📊 Total: 0 | Words: 0 | Idioms: 0 | Phrasal: 0
+</h4>
+
+<div class="progress">
+  <div id="progressBar"></div>
+</div>
+
+<select id="mode" onchange="loadWords()">
+  <option value="word">Word</option>
+  <option value="idiom">Idiom</option>
+  <option value="phrasal">Phrasal</option>
+</select>
+
+<input id="wordInput" placeholder="Enter Word">
+
+<select id="lang">
+<option value="hi">Hindi</option>
+<option value="pa">Punjabi</option>
+<option value="bn">Bengali</option>
+<option value="gu">Gujarati</option>
+<option value="mr">Marathi</option>
+<option value="ta">Tamil</option>
+<option value="te">Telugu</option>
+<option value="kn">Kannada</option>
+<option value="ml">Malayalam</option>
+<option value="ur">Urdu</option>
+<option value="as">Assamese</option> 
+<option value="or">Odia</option> 
+<option value="ne">Nepali</option> 
+<option value="si">Sinhala</option>
+<option value="fr">French</option>
+<option value="es">Spanish</option>
+</select>
+
+<button onclick="addWord()">Add</button>
+
+<div class="box" id="meaningBox"></div>
+
+</div>
+
+<!-- ================= RIGHT PANEL ================= -->
+<div class="rightPanel">
+
+<h4>📚 Revision Mode</h4>
+
+<select id="revMode" onchange="changeRevisionMode()">
+<option value="alpha">🔤 Alphabet Order</option>
+<option value="anki">🧠 Anki System</option>
+<option value="input">🕒 Input Order</option>
+</select>
+
+<button id="revBtn" onclick="toggleRevision()">
+▶ Start Revision
+</button>
+
+<div class="box" id="output"></div>
+
+<div class="box" id="quizBox"></div>
+
+<button id="quizBtn" onclick="toggleQuiz()">
+▶ Start Quiz
+</button>
+
+</div>
+
+</div>
+</div>
+
+<!-- ================= LOGIN PAGE ================= -->
+
+<!-- ================= LOGIN PAGE ================= -->
+
+<div id="loginPage">
+
+<div class="loginSplit">
+
+  <!-- LEFT -->
+  <div class="loginLeft">
+
+    <div class="loginCard">
+
+      <h1>📘 Vocabify AI</h1>
+
+      <h2 id="authTitle">Welcome Back 👋</h2>
+
+      <p class="subText">
+        Login to continue your vocabulary journey
+      </p>
+
+      <!-- TABS -->
+      <div class="authTabs">
+        <button onclick="switchAuth('login')" id="loginTab">
+          Login
+        </button>
+
+        <button onclick="switchAuth('signup')" id="signupTab">
+          Signup
+        </button>
+      </div>
+
+      <!-- INPUTS -->
+      <input id="email" placeholder="Email">
+
+      <input id="password" type="password" placeholder="Password">
+
+      <input id="confirmPassword"
+      type="password"
+      placeholder="Confirm Password"
+      class="hidden">
+
+      <div class="showPass">
+        <span onclick="togglePassword()">👁 Show Password</span>
+      </div>
+
+      <button id="authBtn" onclick="handleAuth()">
+        Login
+      </button>
+
+      <div class="divider">OR</div>
+
+      <button onclick="googleLogin()" class="googleBtn">
+        🔐 Continue with Google
+      </button>
+
+    </div>
+
+  </div>
+
+  <!-- RIGHT IMAGE -->
+  <div class="loginRight">
+
+    <div class="overlay"></div>
+
+    <div class="loginContent">
+
+      <h1>AI-Powered Vocabulary Learning</h1>
+
+      <p>
+        Learn smarter with AI revision, quiz systems,
+        spaced repetition & progress tracking.
+      </p>
+
+      <div class="featureBox">
+        🧠 Smart Flashcards
+      </div>
+
+      <div class="featureBox">
+        📈 Progress Tracking
+      </div>
+
+      <div class="featureBox">
+        🤖 AI Quiz Practice
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+</div>
+
+
+
+<!-- ===================== [C1] SCRIPT START ===================== -->
+<script>
+
+//////////////////////////////////////////////////////////////
+// [C2] FIREBASE INIT
+//////////////////////////////////////////////////////////////
+firebase.initializeApp({
+ apiKey:"AIzaSyAdcQ1cKoy-bvyXpfLI89p7AjJNztJ6bKs",
+ authDomain:"vocab-revision-a9f9e.firebaseapp.com",
+ projectId:"vocab-revision-a9f9e"
+});
+
+const auth=firebase.auth();
+const db=firebase.firestore();
+
+//////////////////////////////////////////////////////////////
+// [C3] GLOBAL STATE
+//////////////////////////////////////////////////////////////
+
+let authMode = "login";
+let userId="";
+let revisionMode = "anki";
+let allWords=[];
+let revIndex=0;
+let currentWord=null;
+let currentAnswer="";
+let revInt=null;
+let quizRunning=false;
+
+let backupFrequency = localStorage.getItem("backup_freq") || "daily";
+let lastBackupTime = Number(localStorage.getItem("last_backup")) || 0;
+let backupIntervalStarted = false;
+
+let xp=Number(localStorage.getItem("xp"))||0;
+let streak=Number(localStorage.getItem("streak"))||0;
+let lastDate=localStorage.getItem("lastDate")||"";
+
+function startGuide(){
+
+ toast("👋 Welcome!\n\n1. Add words\n2. Use Revision\n3. Try Quiz\n4. Backup your data");
+
+ localStorage.setItem("guide_seen", true);
+}
+
+// auto show
+if(!localStorage.getItem("guide_seen")){
+ setTimeout(startGuide,2000);
+}
+
+
+
+//////////////////////////////////////////////////////////////
+// [C4] AUTH SYSTEM
+//////////////////////////////////////////////////////////////
+
+
+auth.onAuthStateChanged(u=>{
+
+ // 🔥 SPLASH HIDE AFTER LOAD
+ setTimeout(()=>{
+   document.getElementById("splashScreen").style.display="none";
+ },1500);
+
+ if(u){
+  userId=u.uid;
+
+ document.body.classList.add("stop-animation");
+
+  document.getElementById("loginPage").classList.add("hidden");
+  document.getElementById("appPage").classList.remove("hidden");
+
+  document.getElementById("menuBtn").classList.remove("hidden");
+
+  document.getElementById("user").innerText =
+  "Logged: "+(u.email || "Phone User");
+
+  updateStreak();
+  updateXP();
+  loadWords();
+
+  if(!backupIntervalStarted){
+    setInterval(autoBackup,60000);
+    backupIntervalStarted=true;
+  }
+
+ }else{
+  
+document.getElementById("loginPage").classList.remove("hidden");
+  document.getElementById("appPage").classList.add("hidden");
+
+  document.getElementById("menuBtn").classList.add("hidden");
+ }
+});
+
+function logout(){auth.signOut();}
+
+
+// 🔁 SWITCH LOGIN / SIGNUP
+function switchAuth(mode){
+ authMode = mode;
+
+ document.getElementById("authTitle").innerText =
+  mode==="login" ? "Welcome Back 👋" : "Create Your Account 🚀";
+
+ document.getElementById("authBtn").innerText =
+  mode==="login" ? "Login" : "Signup";
+
+ document.getElementById("confirmPassword").classList.toggle("hidden", mode==="login");
+}
+
+
+// 👁 PASSWORD TOGGLE
+function togglePassword(){
+ let p = document.getElementById("password");
+ p.type = p.type === "password" ? "text" : "password";
+}
+
+
+// 🔐 EMAIL VALIDATION (STRONG FIX)
+function isValidEmail(email){
+
+ // ✅ format check
+ const regex = /^[^\s@]+@[^\s@]+\.(com|in|org|net|edu)$/i;
+ if(!regex.test(email)) return false;
+
+ // ❌ common fake domains
+ const blocked = ["gamil.com","gmial.com","outlok.com","yaho.com","hotnail.com"];
+
+ let domain = email.split("@")[1].toLowerCase();
+
+ if(blocked.includes(domain)) return false;
+
+ return true;
+
+
+}
+
+
+// 🔐 MAIN AUTH HANDLER
+async function handleAuth(){
+
+ let emailVal = email.value.trim();
+ let passVal = password.value.trim();
+ let confirmVal = confirmPassword.value.trim();
+
+ // ❌ STRICT EMAIL CHECK
+ if(!isValidEmail(emailVal)){
+   return toast("❌ Invalid Email (only .com .in .org allowed)");
+ }
+
+ if(passVal.length < 6){
+   return toast("Password must be 6+ chars");
+ }
+
+ let btn = document.getElementById("authBtn");
+ btn.innerText = "Loading...";
+ btn.disabled = true;
+
+ try{
+
+  if(authMode==="login"){
+    await auth.signInWithEmailAndPassword(emailVal,passVal);
+  }else{
+
+    if(passVal !== confirmVal){
+      toast("Passwords do not match");
+      btn.innerText = "Signup";
+      btn.disabled = false;
+      return;
+    }
+
+    await auth.createUserWithEmailAndPassword(emailVal,passVal);
+  }
+
+ }catch(e){
+  toast(e.message);
+ }
+
+ btn.innerText = authMode==="login" ? "Login" : "Signup";
+ btn.disabled = false;
+}
+
+
+// 🔥 GOOGLE LOGIN (FIX SAFE)
+function googleLogin(){
+ let provider = new firebase.auth.GoogleAuthProvider();
+ auth.signInWithPopup(provider)
+  .catch(err => toast(err.message));
+}
+
+
+//////////////////////////////////////////////////////////////
+// [C5] STREAK + XP
+//////////////////////////////////////////////////////////////
+function updateStreak(){
+ let today=new Date().toDateString();
+ if(lastDate!==today){
+  if(lastDate===new Date(Date.now()-86400000).toDateString()){
+    streak++;
+  }else{
+    streak=1;
+  }
+  lastDate=today;
+ }
+ localStorage.setItem("streak",streak);
+ localStorage.setItem("lastDate",lastDate);
+ document.getElementById("streak").innerText="🔥 Streak: "+streak;
+}
+
+function updateXP(){
+ if(xp<0) xp=0;
+ localStorage.setItem("xp",xp);
+ document.getElementById("xp").innerText="⭐ XP: "+xp;
+}
+
+//////////////////////////////////////////////////////////////
+// [C6] ADD WORD
+//////////////////////////////////////////////////////////////
+async function addWord(){
+
+ if(!userId){
+   return toast("Login required");
+ }
+
+ let word = document.getElementById("wordInput")
+ .value
+ .trim()
+ .toLowerCase();
+
+ if(!word){
+   return toast("Enter word");
+ }
+
+ let mode = document.getElementById("mode").value;
+
+ try{
+
+   // CHECK DUPLICATE
+   let existing = await db.collection("users")
+   .doc(userId)
+   .collection("words")
+   .where("word","==",word)
+   .where("mode","==",mode)
+   .get();
+
+   if(!existing.empty){
+     return toast("Already exists");
+   }
+
+   // DEFAULT VALUES
+   let meaning = "No meaning found";
+   let trans = "No translation";
+
+   // ================= DICTIONARY =================
+   try{
+
+     let res = await fetch(
+      `https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(word)}`
+     );
+
+     let data = await res.json();
+
+     if(Array.isArray(data) &&
+        data[0] &&
+        data[0].meanings &&
+        data[0].meanings[0] &&
+        data[0].meanings[0].definitions &&
+        data[0].meanings[0].definitions[0]){
+
+       meaning =
+       data[0].meanings[0]
+       .definitions[0]
+       .definition;
+     }
+
+   }catch(err){
+     console.log("Dictionary Error",err);
+   }
+
+   // ================= TRANSLATION =================
+   try{
+
+     let lang =
+     document.getElementById("lang").value;
+
+     let t = await fetch(
+      `https://api.mymemory.translated.net/get?q=${encodeURIComponent(word)}&langpair=en|${lang}`
+     );
+
+     let td = await t.json();
+
+     if(td.responseData){
+       trans = td.responseData.translatedText;
+     }
+
+   }catch(err){
+     console.log("Translation Error",err);
+   }
+
+   // ================= SAVE =================
+   await db.collection("users")
+   .doc(userId)
+   .collection("words")
+   .add({
+     word,
+     meaning,
+     trans,
+     mode,
+     level:0,
+     createdAt:Date.now()
+   });
+
+   // ================= UI =================
+   document.getElementById("wordInput").value="";
+
+   document.getElementById("meaningBox").innerHTML=
+   `
+   <h3>${cap(word)}</h3>
+   <p>${meaning}</p>
+   <p>${trans}</p>
+   `;
+
+   toast("✅ Word Added");
+
+   loadWords();
+
+ }catch(e){
+
+   console.log(e);
+
+  toast("❌ " + e.message);
+ }
+}
+
+//////////////////////////////////////////////////////////////
+// [C7] LOAD + PROGRESS
+//////////////////////////////////////////////////////////////
+async function loadWords(){
+
+ let mode=document.getElementById("mode").value;
+
+ let snap=await db.collection("users")
+  .doc(userId)
+  .collection("words")
+  .where("mode","==",mode)
+  .get();
+
+ allWords=[];
+
+ snap.forEach(d=>
+   allWords.push({...d.data(),id:d.id})
+ );
+
+ updateProgress();
+
+ showRevision();
+ generateQuiz();
+}
+
+function updateProgress(){
+ let strong=allWords.filter(w=>w.level>=3).length;
+ let percent=allWords.length?(strong/allWords.length)*100:0;
+ document.getElementById("progressBar").style.width=percent+"%";
+}
+
+// 🆕 NEW FUNCTION (TOTAL STATS LINE)
+function updateCounts(){
+ let words=0, idioms=0, phrasal=0;
+
+ allWords.forEach(w=>{
+  if(w.mode==="word") words++;
+  else if(w.mode==="idiom") idioms++;
+  else if(w.mode==="phrasal") phrasal++;
+ });
+
+ let total = words + idioms + phrasal;
+
+ document.getElementById("totalStats").innerText =
+  `📊 Total: ${total} | Words: ${words} | Idioms: ${idioms} | Phrasal: ${phrasal}`;
+}
+//////////////////////////////////////////////////////////////
+// [C8] REVISION SYSTEM
+//////////////////////////////////////////////////////////////
+
+function changeRevisionMode(){
+ revisionMode = document.getElementById("revMode").value;
+ revIndex = 0;   // 🆕 ADD THIS (VERY IMPORTANT)
+ showRevision();
+}
+
+function showRevision(){
+ if(!allWords.length){
+  output.innerText="No words";
+  return;
+ }
+
+ let sorted = [];
+
+ // 🔤 ALPHABET MODE (DEFAULT)
+  if(revisionMode==="alpha"){
+ sorted=[...allWords].sort((a,b)=>
+ (a.word || "").toLowerCase().localeCompare((b.word || "").toLowerCase())
+);
+ }
+
+ //   🧠 ANKI MODE 
+ else if(revisionMode==="anki"){
+  sorted=[...allWords].sort((a,b)=>(a.level||0)-(b.level||0));
+
+ }
+
+// 🕒 INPUT ORDER (FIXED)
+else{
+  sorted=[...allWords].sort((a,b)=>(a.createdAt||0)-(b.createdAt||0));
+}
+
+let t="";
+
+for(let i=0;i<Math.min(4,sorted.length);i++){
+
+ let w=sorted[(revIndex+i)%sorted.length];
+
+ t+=`
+ <div class="word-card">
+   <h3>${cap(w.word)}</h3>
+   <p>${w.meaning}</p>
+   <p>${w.trans}</p>
+ </div>
+ `;
+}
+
+output.innerHTML=t;
+
+}
+
+
+function nextRevision(){
+ revIndex=(revIndex+4)%allWords.length;
+ showRevision();
+}
+
+//////////////////////////////////////////////////////////////
+// [C9] QUIZ SYSTEM
+//////////////////////////////////////////////////////////////
+function generateQuiz(){
+ if(!quizRunning) return;
+
+ if(allWords.length<4){
+  quizBox.innerText="Add at least 4 items";
+  return;
+ }
+
+ let pool=[...allWords].sort((a,b)=>(a.level||0)-(b.level||0));
+ currentWord=pool[Math.floor(Math.random()*Math.min(5,pool.length))];
+ currentAnswer=currentWord.meaning;
+
+ let opts=[currentAnswer];
+
+ while(opts.length<4){
+  let r=allWords[Math.floor(Math.random()*allWords.length)].meaning;
+  if(!opts.includes(r)) opts.push(r);
+ }
+
+ opts.sort(()=>Math.random()-0.5);
+
+ let html=`<h3>${cap(currentWord.word)}</h3>`;
+
+ opts.forEach(o=>{
+  html+=`<button onclick="checkAnswer('${o.replace(/'/g,"")}')">${o}</button>`;
+ });
+
+ quizBox.innerHTML=html;
+}
+
+async function checkAnswer(ans){
+
+ let buttons = document.querySelectorAll("#quizBox button");
+ let lvl=currentWord.level||0;
+
+ buttons.forEach(btn=>{
+
+   // correct answer = green
+   if(btn.innerText === currentAnswer){
+     btn.style.background = "green";
+     btn.style.color = "white";
+   }
+
+   // wrong clicked answer = red
+   if(btn.innerText === ans && ans !== currentAnswer){
+     btn.style.background = "red";
+     btn.style.color = "white";
+   }
+
+   btn.disabled = true;
+ });
+
+ // XP + LEVEL
+ if(ans===currentAnswer){
+  xp+=10;
+  lvl=Math.min(lvl+1,5);
+ }else{
+  xp-=5;
+  lvl=Math.max(lvl-1,0);
+ }
+
+ updateXP();
+
+ await db.collection("users").doc(userId)
+  .collection("words").doc(currentWord.id)
+  .update({level:lvl});
+
+ // 🔥 NEXT QUESTION AUTO AFTER 4 SEC
+ setTimeout(()=>{
+   loadWords();
+   generateQuiz();
+ },4000);
+}
+
+
+//////////////////////////////////////////////////////////////
+// [C10] PLAY CONTROLS
+//////////////////////////////////////////////////////////////
+function toggleRevision(){
+ let btn=document.getElementById("revBtn");
+
+ if(revInt){
+  clearInterval(revInt);
+  revInt=null;
+  btn.innerText="▶ Start Revision";
+ }else{
+  revInt=setInterval(nextRevision,10000);
+  btn.innerText="⏸ Pause Revision";
+ }
+}
+
+function toggleQuiz(){
+ let btn=document.getElementById("quizBtn");
+
+ quizRunning=!quizRunning;
+
+ if(quizRunning){
+  generateQuiz();
+  btn.innerText="⏸ Pause Quiz";
+ }else{
+  btn.innerText="▶ Start Quiz";
+ }
+}
+
+//////////////////////////////////////////////////////////////
+// [C11] BACKUP SYSTEM
+//////////////////////////////////////////////////////////////
+function setBackupFrequency(freq){
+ backupFrequency=freq;
+ localStorage.setItem("backup_freq",freq);
+ toast("Backup set: "+freq);
+}
+
+function shouldBackup(){
+ let diff=Date.now()-lastBackupTime;
+
+ if(backupFrequency==="daily" && diff>86400000) return true;
+ if(backupFrequency==="weekly" && diff>604800000) return true;
+ if(backupFrequency==="monthly" && diff>2592000000) return true;
+
+ return false;
+}
+
+async function autoBackup(){
+ if(!shouldBackup()) return;
+
+ let snap=await db.collection("users").doc(userId).collection("words").get();
+
+ let data=[];
+ snap.forEach(d=>data.push(d.data()));
+
+ if(!data.length) return;
+
+ await db.collection("users").doc(userId)
+  .collection("backups").add({data,date:Date.now()});
+
+ lastBackupTime=Date.now();
+ localStorage.setItem("last_backup",lastBackupTime);
+}
+
+//////////////////////////////////////////////////////////////
+// [C12] HELPERS
+//////////////////////////////////////////////////////////////
+
+
+function toast(msg){
+
+ const t=document.getElementById("toast");
+
+ t.innerText=msg;
+ t.style.display="block";
+
+ clearTimeout(window.toastTimer);
+
+ window.toastTimer=setTimeout(()=>{
+   t.style.display="none";
+ },3000);
+}
+
+function sanitize(text=''){
+ return text.replace(/[<>]/g,'').trim();
+}
+
+
+function cap(w){return w.charAt(0).toUpperCase()+w.slice(1);}
+function toggleDark(){document.body.classList.toggle("dark");}
+
+// 🧠 MODE INSTRUCTION
+document.getElementById("mode").addEventListener("change", ()=>{
+
+ let mode = document.getElementById("mode").value;
+
+ if(mode==="word"){
+   toast("📘 Enter a normal vocabulary word");
+ }
+
+ else if(mode==="idiom"){
+   toast("💡 Enter a full idiom\nExample: Break a leg");
+ }
+
+ else if(mode==="phrasal"){
+   toast("🗣 Enter a phrasal verb\nExample: Give up");
+ }
+
+});
+
+// ❌ DELETE ACCOUNT
+
+async function deleteAccount(){
+
+ if(!confirm("Are you sure?")) return;
+
+ try{
+
+ // 🔥 delete firestore data optional later
+
+   await auth.currentUser.delete();
+   toast("Account deleted");
+ }catch(e){
+   toast(e.message);
+ }
+}
+
+function detectDevice(){
+ if(window.innerWidth < 600){
+   document.body.classList.add("mobile");
+ }else{
+   document.body.classList.add("desktop");
+ }
+}
+
+detectDevice();
+window.addEventListener("resize", detectDevice);
+
+function toggleMenu(){
+
+ document.getElementById("sideMenu")
+ .classList.toggle("hidden");
+
+ document.getElementById("menuOverlay")
+ .classList.toggle("hidden");
+}
+
+</script>
+
+</body>
+</html>

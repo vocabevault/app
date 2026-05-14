@@ -255,23 +255,36 @@ h1{
 
 /* ================= MENU ================= */
 
-#menuBtn{
- position:fixed;
- top:20px;
- right:20px;
- width:55px;
- height:55px;
- display:flex;
- justify-content:center;
- align-items:center;
- font-size:28px;
- background:rgba(0,0,0,.75);
- color:white;
- border-radius:16px;
- z-index:99999;
- cursor:pointer;
- backdrop-filter:blur(10px);
- box-shadow:0 10px 30px rgba(0,0,0,.35);
+.menu-btn{
+    position:fixed;
+    top:20px;
+    right:20px;
+
+    width:58px;
+    height:58px;
+
+    border:none;
+    border-radius:18px;
+
+    background:#111;
+    color:white;
+
+    font-size:28px;
+    cursor:pointer;
+
+    z-index:9999;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    box-shadow:0 8px 25px rgba(0,0,0,0.35);
+
+    transition:0.25s;
+}
+
+.menu-btn:hover{
+    transform:scale(1.05);
 }
 
 /* OVERLAY */
@@ -319,14 +332,31 @@ font-weight:bold;
 }
 
 .word-card{
-padding:15px;
-border-radius:16px;
-background:#0f172a;
-margin-top:12px;
-line-height:1.7;
+padding:12px;
+border-radius:18px;
+background:rgba(255,255,255,.08);
+backdrop-filter:blur(10px);
+margin-top:10px;
+line-height:1.5;
 border:1px solid rgba(255,255,255,.08);
+
+min-height:130px;
+
+font-size:15px;
+
+transition:.3s;
 }
 
+.word-card h3{
+margin:0 0 8px;
+font-size:22px;
+}
+
+.word-card p{
+margin:4px 0;
+font-size:15px;
+opacity:.92;
+}
 
 /* ================= LOGIN PREMIUM ================= */
 
@@ -456,6 +486,647 @@ border:1px solid rgba(255,255,255,.08);
  }
 }
 
+
+
+.word-title{
+font-size:34px;
+font-weight:bold;
+margin-bottom:10px;
+}
+
+.word-section{
+margin-top:15px;
+padding-top:10px;
+border-top:1px solid rgba(255,255,255,.1);
+}
+
+.tag{
+display:inline-block;
+padding:8px 14px;
+border-radius:999px;
+background:#ffffff22;
+margin:5px;
+font-size:14px;
+}
+
+.card-actions{
+display:flex;
+gap:10px;
+margin-top:20px;
+flex-wrap:wrap;
+}
+
+.small-btn{
+padding:10px 15px;
+border-radius:12px;
+border:none;
+cursor:pointer;
+font-size:14px;
+}
+
+
+/* ================= WORD CARD PRO ================= */
+
+.smartCard{
+background:linear-gradient(
+135deg,
+#5B86E5,
+#36D1DC
+);
+padding:28px;
+border-radius:28px;
+color:white;
+box-shadow:0 10px 35px rgba(0,0,0,0.25);
+position:relative;
+overflow:hidden;
+transition:.3s;
+}
+.wordHeader{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:15px;
+flex-wrap:nowrap;
+}
+
+.wordMain{
+flex:1;
+}
+
+.wordLabel{
+font-size:13px;
+font-weight:700;
+letter-spacing:1px;
+opacity:.7;
+margin-bottom:10px;
+}
+
+.bigWord{
+font-size:58px;
+font-weight:900;
+line-height:1;
+margin-bottom:10px;
+white-space:nowrap;
+overflow:hidden;
+text-overflow:ellipsis;
+}
+
+.pronounce{
+font-size:20px;
+opacity:.8;
+margin-bottom:20px;
+}
+
+.speaker-btn{
+    width:42px;
+    height:42px;
+    border-radius:50%;
+    border:none;
+    background:#ffffff22;
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+}
+
+.speakBtn:hover{
+transform:scale(1.1);
+}
+
+.editCircle{
+width:55px;
+height:55px;
+border-radius:50%;
+border:none;
+background:#ffe77a;
+font-size:22px;
+cursor:pointer;
+}
+
+.tabRow{
+display:flex;
+flex-wrap:wrap;
+gap:12px;
+margin:20px 0;
+}
+
+.tabRow{
+display:flex;
+flex-wrap:nowrap;
+overflow-x:auto;
+gap:10px;
+margin:20px 0;
+padding-bottom:5px;
+}
+
+.tabBtn{
+border:none;
+background:#ffe680;
+padding:8px 14px;
+border-radius:999px;
+font-size:14px;
+font-weight:700;
+cursor:pointer;
+white-space:nowrap;
+width:auto !important;
+flex:0 0 auto;
+}
+
+.tabRow::-webkit-scrollbar{
+height:4px;
+}
+
+
+.tabBtn.active{
+background:#111;
+color:#fff;
+}
+
+.section{
+margin-top:20px;
+padding-top:18px;
+border-top:1px solid rgba(0,0,0,.12);
+}
+
+.section h3{
+font-size:28px;
+margin-bottom:14px;
+}
+
+.meanLine{
+margin-bottom:12px;
+line-height:1.7;
+font-size:17px;
+}
+
+.chipWrap{
+display:flex;
+flex-wrap:wrap;
+gap:10px;
+margin-top:15px;
+}
+
+.chip{
+padding:10px 18px;
+border-radius:999px;
+background:#ffe680;
+font-weight:600;
+font-size:15px;
+}
+
+.chip.red{
+background:#ffcf9d;
+}
+
+.memoryBox{
+background:#fff4b5;
+padding:18px;
+border-radius:18px;
+margin-top:15px;
+line-height:1.7;
+font-size:16px;
+}
+
+.action-buttons{
+    display:flex;
+    gap:12px;
+    margin-top:25px;
+}
+
+.action-buttons button{
+    flex:1;
+    border:none;
+    padding:12px;
+    border-radius:14px;
+    font-size:14px;
+    font-weight:700;
+    cursor:pointer;
+    transition:0.25s;
+}
+
+.action-buttons button:hover{
+    transform:scale(1.03);
+}
+
+.fav-btn{
+    background:#ffd93d;
+    color:#222;
+}
+
+.flash-btn{
+    background:#6c5ce7;
+    color:white;
+}
+
+.delete-btn{
+    background:#ff5c5c;
+    color:white;
+}
+
+@media(max-width:700px){
+
+.bigWord{
+font-size:42px;
+}
+
+.smartCard{
+padding:22px;
+border-radius:24px;
+}
+
+.flashBtn{
+min-width:100%;
+}
+}
+
+#flashModal{
+position:fixed;
+inset:0;
+z-index:999999;
+}
+
+.flashOverlay{
+position:absolute;
+inset:0;
+background:rgba(0,0,0,.7);
+backdrop-filter:blur(6px);
+}
+
+.flashCardBox{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+width:90%;
+max-width:420px;
+background:white;
+color:#111;
+border-radius:28px;
+padding:20px;
+text-align:center;
+box-shadow:0 20px 50px rgba(0,0,0,.4);
+animation:pop .25s ease;
+}
+
+@keyframes pop{
+from{
+opacity:0;
+transform:translate(-50%,-40%) scale(.8);
+}
+to{
+opacity:1;
+transform:translate(-50%,-50%) scale(1);
+}
+}
+
+#flashImage{
+width:100%;
+height:240px;
+object-fit:cover;
+border-radius:20px;
+margin-bottom:18px;
+}
+
+#flashWord{
+font-size:38px;
+margin-bottom:10px;
+}
+
+#flashMeaning{
+font-size:18px;
+line-height:1.6;
+}
+
+.closeFlash{
+position:absolute;
+top:10px;
+right:10px;
+width:42px;
+height:42px;
+border-radius:50%;
+background:#ff5c5c;
+color:white;
+border:none;
+font-size:18px;
+cursor:pointer;
+}
+
+.menuSection{
+margin-top:18px;
+}
+
+.menuTitle{
+padding:15px;
+border-radius:14px;
+background:#1f2937;
+cursor:pointer;
+font-weight:bold;
+font-size:17px;
+}
+
+.menuBox{
+padding:12px;
+background:#111827;
+border-radius:14px;
+margin-top:8px;
+}
+
+.menuBox button{
+margin-top:10px;
+}
+
+.menuBox p{
+margin:8px 0;
+word-break:break-word;
+}
+
+.revisionGrid{
+display:grid;
+grid-template-columns:
+repeat(2,1fr);
+gap:12px;
+}
+
+.revCard{
+background:rgba(255,255,255,.08);
+backdrop-filter:blur(10px);
+padding:14px;
+border-radius:18px;
+min-height:160px;
+font-size:14px;
+overflow:hidden;
+}
+
+.revCard h3{
+margin:0;
+font-size:20px;
+white-space:nowrap;
+overflow:hidden;
+text-overflow:ellipsis;
+}
+
+.revCard p{
+margin:7px 0;
+line-height:1.4;
+font-size:13px;
+}
+
+.revTop{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:10px;
+}
+
+.speakBtn{
+width:30px;
+height:30px;
+border-radius:50%;
+font-size:13px;
+padding:0;
+flex-shrink:0;
+min-width:30px;
+}
+
+@media(max-width:700px){
+
+.revisionGrid{
+grid-template-columns:1fr;
+}
+}
+
+#popupScreen{
+position:fixed;
+inset:0;
+z-index:999999;
+}
+
+.popupOverlay{
+position:absolute;
+inset:0;
+background:rgba(0,0,0,.65);
+backdrop-filter:blur(5px);
+}
+
+.popupBox{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+width:95%;
+max-width:700px;
+max-height:85vh;
+overflow:auto;
+background:#111827;
+border-radius:28px;
+padding:20px;
+box-shadow:0 20px 60px rgba(0,0,0,.5);
+}
+
+.popupTop{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:15px;
+}
+
+.closePopupBtn{
+width:45px;
+height:45px;
+border-radius:50%;
+padding:0;
+font-size:18px;
+background:#ff5c5c;
+}
+
+#popupSearch{
+margin-bottom:15px;
+}
+
+.popupWord{
+background:rgba(255,255,255,.07);
+padding:15px;
+border-radius:18px;
+margin-top:12px;
+}
+
+.popupWord h3{
+margin:0 0 10px;
+font-size:20px;
+}
+
+.popupWord p{
+margin:6px 0;
+font-size:14px;
+line-height:1.5;
+}
+
+.flashWrap{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+width:95%;
+max-width:500px;
+z-index:2;
+}
+
+.flashCard{
+perspective:1200px;
+cursor:pointer;
+}
+
+.flashInner{
+position:relative;
+width:100%;
+height:650px;
+transition:transform .7s;
+transform-style:preserve-3d;
+}
+
+.flashInner.flipped{
+transform:rotateY(180deg);
+}
+
+.flashFront,
+.flashBack{
+position:absolute;
+width:100%;
+height:100%;
+backface-visibility:hidden;
+border-radius:30px;
+overflow:hidden;
+background:white;
+color:#111;
+box-shadow:0 20px 60px rgba(0,0,0,.4);
+}
+
+.flashFront{
+display:flex;
+flex-direction:column;
+justify-content:flex-start;
+align-items:center;
+}
+
+.flashBack{
+padding:25px;
+transform:rotateY(180deg);
+overflow:auto;
+}
+
+#flashImage{
+width:100%;
+height:360px;
+object-fit:cover;
+}
+
+#flashWord{
+font-size:42px;
+margin-top:25px;
+text-align:center;
+padding:0 15px;
+}
+
+.flashSpeak{
+margin-top:20px;
+width:70px;
+height:70px;
+border-radius:50%;
+font-size:26px;
+background:#ffd42a;
+color:#111;
+}
+
+.flashBack h2{
+margin-top:20px;
+margin-bottom:8px;
+}
+
+.flashBack p{
+line-height:1.7;
+font-size:17px;
+}
+
+.flashControls{
+display:flex;
+gap:15px;
+margin-top:20px;
+}
+
+.flashControls button{
+flex:1;
+padding:15px;
+font-size:18px;
+border-radius:18px;
+}
+
+.flashClose{
+position:absolute;
+top:-60px;
+right:0;
+width:55px;
+height:55px;
+border-radius:50%;
+background:#ff5c5c;
+font-size:22px;
+z-index:3;
+}
+
+@media(max-width:700px){
+
+.flashInner{
+height:580px;
+}
+
+#flashImage{
+height:280px;
+}
+
+#flashWord{
+font-size:32px;
+}
+}
+
+body.dark{
+background:#000 !important;
+color:white;
+}
+
+body.dark .smartCard{
+background:#111827;
+color:white;
+}
+
+body.dark .revCard{
+background:#1a1a1a;
+}
+
+body.dark input,
+body.dark select{
+background:#111;
+color:white;
+border:1px solid #333;
+}
+
+body.dark .menuBox{
+background:#0f0f0f;
+}
+
+body.dark .tabBtn{
+background:#222;
+color:white;
+}
+
+body.dark .tabBtn.active{
+background:#fff;
+color:#000;
+}
+
+#flashModal.hidden{
+display:none !important;
+}
+#popupScreen.hidden{
+display:none !important;
+}
 </style>
 
 <!-- ===================== [B1] BODY ===================== -->
@@ -470,31 +1141,148 @@ border:1px solid rgba(255,255,255,.08);
 </div>
 
 <!-- 🔥 MENU BUTTON -->
-<div id="menuBtn" class="hidden" onclick="toggleMenu()">☰</div>
+<div id="menuBtn" class="menu-btn hidden" onclick="toggleMenu()">☰</div>
 
 <!-- MENU OVERLAY -->
 <div id="menuOverlay" class="hidden" onclick="toggleMenu()"></div>
 
 <div id="sideMenu" class="hidden">
 
+<h2>⚙ Menu</h2>
 
-  <h3>⚙ Settings</h3>
+<!-- ACCOUNT -->
+<div class="menuSection">
 
-
-<!-- BACKUP -->
-<button onclick="setBackupFrequency('daily')">📅 Daily Backup</button>
-<button onclick="setBackupFrequency('weekly')">📆 Weekly Backup</button>
-<button onclick="setBackupFrequency('monthly')">🗓 Monthly Backup</button>
-
-<button onclick="restoreLatestBackup()">🔄 Restore</button>
-<button onclick="showBackupHistory()">📊 History</button>
-
-
-  <button onclick="openSettings()">Settings</button>
-  <button onclick="startGuide()">📘 App Guide</button>
-  <button onclick="deleteAccount()">❌ Delete Account</button>
+<div class="menuTitle"
+onclick="toggleMenuBox('accountBox')">
+👤 Account
 </div>
 
+<div id="accountBox" class="menuBox hidden">
+
+<p><b>Username</b></p>
+<p id="menuUsername">Loading...</p>
+
+<p><b>Login ID</b></p>
+<p id="menuEmail">Loading...</p>
+
+<button onclick="logout()">
+🚪 Logout
+</button>
+
+</div>
+</div>
+
+<!-- GUIDE -->
+<div class="menuSection">
+
+<div class="menuTitle"
+onclick="startGuide()">
+📘 App Guide
+</div>
+
+</div>
+
+<!-- DATA -->
+<div class="menuSection">
+
+<div class="menuTitle"
+onclick="toggleMenuBox('dataBox')">
+💾 Data
+</div>
+
+<div id="dataBox"
+class="menuBox hidden">
+
+<button onclick="selectBackup(this,'daily')">
+✔ Daily Backup
+</button>
+
+<button onclick="selectBackup(this,'weekly')">
+✔ Weekly Backup
+</button>
+
+<button onclick="selectBackup(this,'monthly')">
+✔ Monthly Backup
+</button>
+
+<button onclick="restoreLatestBackup()">
+🔄 Restore
+</button>
+
+</div>
+</div>
+
+<!-- TODAY HISTORY -->
+<div class="menuSection">
+
+<div class="menuTitle"
+onclick="showTodayHistory()">
+📅 Today History
+</div>
+
+</div>
+
+<!-- SETTINGS -->
+<div class="menuSection">
+
+<div class="menuTitle"
+onclick="toggleMenuBox('settingsBox')">
+⚙ Settings
+</div>
+
+<div id="settingsBox"
+class="menuBox hidden">
+
+<button onclick="toggleSetting(this,'pronounce')">
+✔ Add Pronunciation
+</button>
+
+<button onclick="toggleSetting(this,'synonyms')">
+✔ Show Synonyms
+</button>
+
+<button onclick="toggleSetting(this,'antonyms')">
+✔ Show Antonyms
+</button>
+
+<button onclick="toggleSetting(this,'sentence')">
+✔ Show Sentence
+</button>
+
+<button onclick="toggleSetting(this,'memory')">
+✔ Show Trick
+</button>
+
+<button
+id="darkModeBtn"
+onclick="toggleDark()">
+🌙 Dark Mode
+</button>
+
+</div>
+</div>
+
+<!-- FAVORITES -->
+<div class="menuSection">
+
+<div class="menuTitle"
+onclick="showFavorites()">
+⭐ Favourite Words
+</div>
+
+</div>
+
+<!-- DELETE -->
+<div class="menuSection">
+
+<button onclick="deleteAccount()">
+❌ Delete Account
+</button>
+
+</div>
+
+</div>
 
 <div class="container">
 
@@ -508,10 +1296,6 @@ border:1px solid rgba(255,255,255,.08);
 
 <h1>📘 Vocab Pro MAX+</h1>
 
-<button onclick="logout()">Logout</button>
-<button onclick="toggleDark()">🌙 Dark</button>
-
-<h3 id="user"></h3>
 
 <h4 id="streak">🔥 Streak: 0</h4>
 <h4 id="xp">⭐ XP: 0</h4>
@@ -626,6 +1410,11 @@ border:1px solid rgba(255,255,255,.08);
       placeholder="Confirm Password"
       class="hidden">
 
+
+     <input id="username"
+      placeholder="Username"
+      class="hidden">
+
       <div class="showPass">
         <span onclick="togglePassword()">👁 Show Password</span>
       </div>
@@ -683,6 +1472,180 @@ border:1px solid rgba(255,255,255,.08);
 <!-- ===================== [C1] SCRIPT START ===================== -->
 <script>
 
+// ================= TAB SYSTEM =================
+
+function showTab(tabId,btn){
+
+ document.querySelectorAll(".tabContent")
+ .forEach(t=>{
+   t.classList.add("hidden");
+ });
+
+ document.getElementById(tabId)
+ .classList.remove("hidden");
+
+ document.querySelectorAll(".tabBtn")
+ .forEach(b=>{
+   b.classList.remove("active");
+ });
+
+ btn.classList.add("active");
+}
+
+// ================= FAVORITE =================
+
+async function toggleFavorite(word){
+
+ let q=await db.collection("users")
+ .doc(userId)
+ .collection("words")
+ .where("word","==",word)
+ .get();
+
+ q.forEach(async d=>{
+
+   let current=d.data().favorite || false;
+
+   await d.ref.update({
+     favorite:!current
+   });
+
+ });
+
+ toast("⭐ Favorite Updated");
+}
+
+// ================= DELETE =================
+
+async function deleteWord(word){
+
+ if(!confirm("Delete this word?")) return;
+
+ let q=await db.collection("users")
+ .doc(userId)
+ .collection("words")
+ .where("word","==",word)
+ .get();
+
+ q.forEach(async d=>{
+   await d.ref.delete();
+ });
+
+ toast("🗑 Word Deleted");
+
+ loadWords();
+}
+
+// ================= EDIT =================
+
+async function editWord(word){
+
+ let newMeaning=prompt("Edit meaning");
+
+ if(!newMeaning) return;
+
+ let q=await db.collection("users")
+ .doc(userId)
+ .collection("words")
+ .where("word","==",word)
+ .get();
+
+ q.forEach(async d=>{
+
+   await d.ref.update({
+     meaning:newMeaning
+   });
+
+ });
+
+ toast("✏ Meaning Updated");
+
+ loadWords();
+}
+
+// ================= FLASH CARD =================
+
+async function showFlashCard(word){
+
+ flashWords=[...allWords];
+
+ flashIndex=
+ flashWords.findIndex(
+  w=>w.word===word
+ );
+
+ if(flashIndex<0) flashIndex=0;
+
+ openFlashCard();
+}
+
+function openFlashCard(){
+
+ let data=
+ flashWords[flashIndex];
+
+ if(!data) return;
+
+ currentFlashWord=data.word;
+
+ document.getElementById("flashWord")
+ .innerText=cap(data.word);
+
+ document.getElementById("flashMeaning")
+ .innerText=data.meaning || "";
+
+ document.getElementById("flashTrans")
+ .innerText=data.trans || "";
+
+ document.getElementById("flashMemory")
+ .innerText=data.memoryTip || "";
+
+ // 🔥 BETTER IMAGE
+let img =
+`https://picsum.photos/seed/${encodeURIComponent(data.word)}/900/700`;
+ document.getElementById("flashImage")
+ .src=img;
+
+ document.getElementById("flashModal")
+ .classList.remove("hidden");
+
+ document.getElementById("flashInner")
+ .classList.remove("flipped");
+}
+
+function closeFlashCard(){
+
+ document.getElementById("flashModal")
+ .classList.add("hidden");
+}
+
+function flipFlashCard(){
+
+ document.getElementById("flashInner")
+ .classList.toggle("flipped");
+}
+
+function nextFlash(){
+
+ flashIndex++;
+
+ if(flashIndex>=flashWords.length){
+  flashIndex=0;
+ }
+
+ openFlashCard();
+}
+
+function prevFlash(){
+
+ flashIndex--;
+
+ if(flashIndex<0){
+  flashIndex=flashWords.length-1;
+ }
+
+ openFlashCard();
+}
 //////////////////////////////////////////////////////////////
 // [C2] FIREBASE INIT
 //////////////////////////////////////////////////////////////
@@ -706,8 +1669,29 @@ let allWords=[];
 let revIndex=0;
 let currentWord=null;
 let currentAnswer="";
+let popupWords=[];
+let flashWords=[];
+let flashIndex=0;
+let currentFlashWord="";
 let revInt=null;
 let quizRunning=false;
+let revisionSettings = {
+
+ pronunciation:
+ localStorage.getItem("setting_pronounce")==="true",
+
+ synonyms:
+ localStorage.getItem("setting_synonyms")==="true",
+
+ antonyms:
+ localStorage.getItem("setting_antonyms")==="true",
+
+ sentence:
+ localStorage.getItem("setting_sentence")==="true",
+
+ memory:
+ localStorage.getItem("setting_memory")==="true"
+};
 
 let backupFrequency = localStorage.getItem("backup_freq") || "daily";
 let lastBackupTime = Number(localStorage.getItem("last_backup")) || 0;
@@ -753,12 +1737,11 @@ auth.onAuthStateChanged(u=>{
 
   document.getElementById("menuBtn").classList.remove("hidden");
 
-  document.getElementById("user").innerText =
-  "Logged: "+(u.email || "Phone User");
-
+  
   updateStreak();
   updateXP();
   loadWords();
+  loadUserInfo();
 
   if(!backupIntervalStarted){
     setInterval(autoBackup,60000);
@@ -788,6 +1771,9 @@ function switchAuth(mode){
   mode==="login" ? "Login" : "Signup";
 
  document.getElementById("confirmPassword").classList.toggle("hidden", mode==="login");
+document.getElementById("username")
+.classList.toggle("hidden", mode==="login");
+
 }
 
 
@@ -852,6 +1838,16 @@ async function handleAuth(){
     }
 
     await auth.createUserWithEmailAndPassword(emailVal,passVal);
+
+let username =
+document.getElementById("username").value;
+
+await db.collection("users")
+.doc(auth.currentUser.uid)
+.set({
+ username:username,
+ email:emailVal
+});
   }
 
  }catch(e){
@@ -929,37 +1925,86 @@ async function addWord(){
      return toast("Already exists");
    }
 
-   // DEFAULT VALUES
-   let meaning = "No meaning found";
-   let trans = "No translation";
+  // DEFAULT VALUES
 
-   // ================= DICTIONARY =================
-   try{
+// 📘 DICTIONARY API
+let meaning = "No meaning found";
+let trans = "";
+let phonetic = "";
+let example = "";
+let usage = "";
+let synonyms = [];
+let antonyms = [];
+let memoryTip = "";
 
-     let res = await fetch(
-      `https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(word)}`
-     );
+try{
 
-     let data = await res.json();
+  let res = await fetch(
+   `https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(word)}`
+  );
 
-     if(Array.isArray(data) &&
-        data[0] &&
-        data[0].meanings &&
-        data[0].meanings[0] &&
-        data[0].meanings[0].definitions &&
-        data[0].meanings[0].definitions[0]){
+  let data = await res.json();
 
-       meaning =
-       data[0].meanings[0]
-       .definitions[0]
-       .definition;
-     }
+  if(Array.isArray(data) &&
+     data[0] &&
+     data[0].meanings &&
+     data[0].meanings[0] &&
+     data[0].meanings[0].definitions &&
+     data[0].meanings[0].definitions[0]){
 
-   }catch(err){
-     console.log("Dictionary Error",err);
-   }
+    // ✅ Meaning
+    meaning =
+    data[0].meanings[0]
+    .definitions[0]
+    .definition || "No meaning found";
+
+    // ✅ Phonetic
+    phonetic = data[0].phonetic || "";
+
+    // ✅ Example
+    example =
+    data[0].meanings[0]
+    .definitions[0]
+    .example || "No example found";
+
+    usage = example;
+
+    // ✅ Synonyms
+    synonyms =
+    data[0].meanings[0]
+    .definitions[0]
+    .synonyms || [];
+
+    // ✅ Antonyms
+    antonyms =
+    data[0].meanings[0]
+    .definitions[0]
+    .antonyms || [];
+
+    // ✅ Better fallback from meanings level
+    if(synonyms.length === 0){
+      synonyms =
+      data[0].meanings[0].synonyms || [];
+    }
+
+    if(antonyms.length === 0){
+      antonyms =
+      data[0].meanings[0].antonyms || [];
+    }
+
+    // ✅ Memory Tip
+    memoryTip =
+    `"${word}" ko yaad rakho: ${meaning}`;
+  }
+
+}catch(err){
+  console.log("Dictionary Error",err);
+}
 
    // ================= TRANSLATION =================
+
+let lang =
+document.getElementById("lang").value;
    try{
 
      let lang =
@@ -972,39 +2017,258 @@ async function addWord(){
      let td = await t.json();
 
      if(td.responseData){
-       trans = td.responseData.translatedText;
+       let translated = td.responseData.translatedText;
+
+if(
+translated.toLowerCase() === word.toLowerCase()
+){
+trans = "Translation not available";
+}else{
+trans = translated;
+}
      }
 
    }catch(err){
      console.log("Translation Error",err);
    }
 
+memoryTip=`💡 Memory Trick:
+"${word}" ko "${trans}" se mentally connect karo.`;
+
    // ================= SAVE =================
-   await db.collection("users")
-   .doc(userId)
-   .collection("words")
-   .add({
-     word,
-     meaning,
-     trans,
-     mode,
-     level:0,
-     createdAt:Date.now()
-   });
+  await db.collection("users").doc(userId).collection("words").add({
 
-   // ================= UI =================
-   document.getElementById("wordInput").value="";
+  word,
+  meaning,
+  trans,
 
-   document.getElementById("meaningBox").innerHTML=
-   `
-   <h3>${cap(word)}</h3>
-   <p>${meaning}</p>
-   <p>${trans}</p>
-   `;
+  phonetic,
+  usage,
 
-   toast("✅ Word Added");
+  synonyms,
+  antonyms,
 
-   loadWords();
+  memoryTip,
+
+  favorite:false,
+
+  mode,
+  level:0,
+  createdAt: Date.now()
+});
+
+  // ================= UI =================
+
+document.getElementById("wordInput").value="";
+
+// 🔥 PREMIUM WORD CARD UI
+document.getElementById("meaningBox").innerHTML=
+`
+<div class="smartCard">
+
+<div class="wordHeader">
+
+<div class="wordMain">
+
+<div class="wordLabel">
+${mode.toUpperCase()}
+</div>
+
+<div class="bigWord">
+${cap(word)}
+</div>
+
+<div class="pronounce">
+
+<button class="speakBtn"
+onclick="speakWord('${word}')">
+🔊
+</button>
+
+${phonetic || cap(word)}
+
+</div>
+</div>
+
+<button class="editCircle"
+onclick="editWord('${word}')">
+✏️
+</button>
+
+</div>
+
+<!-- TABS -->
+
+<div class="tabRow">
+
+<button class="tabBtn active"
+onclick="showTab('definitionTab',this)">
+Definition
+</button>
+
+<button class="tabBtn"
+onclick="showTab('usageTab',this)">
+Usage
+</button>
+
+<button class="tabBtn"
+onclick="showTab('synonymTab',this)">
+Synonyms
+</button>
+
+<button class="tabBtn"
+onclick="showTab('antonymTab',this)">
+Antonyms
+</button>
+
+<button class="tabBtn"
+onclick="showTab('memoryTab',this)">
+🧠 Memory
+</button>
+
+</div>
+
+<!-- DEFINITION -->
+
+<div id="definitionTab" class="tabContent">
+
+<div class="section">
+
+<h3>📘 Meanings</h3>
+
+<div class="meanLine">
+${meaning}
+</div>
+
+</div>
+
+<div class="section">
+
+<h3>🌐 ${lang.toUpperCase()} Meaning</h3>
+
+<div class="meanLine">
+${trans}
+</div>
+
+</div>
+
+</div>
+
+<!-- USAGE -->
+
+<div id="usageTab"
+class="tabContent hidden">
+
+<div class="section">
+
+<h3>📝 Usage</h3>
+
+<div class="meanLine">
+${example || `I use "${word}" in a sentence.`}
+</div>
+
+</div>
+
+</div>
+
+<!-- SYNONYM -->
+
+<div id="synonymTab"
+class="tabContent hidden">
+
+<div class="section">
+
+<h3>🔁 Synonyms</h3>
+
+<div class="chipWrap">
+
+${
+synonyms.length
+?
+synonyms.map(s=>
+`<span class="chip">${s}</span>`
+).join("")
+:
+`<span class="chip">No synonyms found</span>`
+}
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ANTONYM -->
+
+<div id="antonymTab"
+class="tabContent hidden">
+
+<div class="section">
+
+<h3>❌ Antonyms</h3>
+
+<div class="chipWrap">
+
+${
+antonyms.length
+?
+antonyms.map(a=>
+`<span class="chip red">${a}</span>`
+).join("")
+:
+`<span class="chip red">No antonyms found</span>`
+}
+
+</div>
+
+</div>
+
+</div>
+
+<!-- MEMORY -->
+
+<div id="memoryTab"
+class="tabContent hidden">
+
+<div class="section">
+
+<h3>🧠 AI Memory Trick</h3>
+
+<div class="memoryBox">
+${memoryTip}
+</div>
+
+</div>
+
+</div>
+
+<!-- ACTIONS -->
+
+<div class="action-buttons">
+
+<button class="fav-btn"
+onclick="toggleFavorite('${word}')">
+⭐ Favourite
+</button>
+
+<button class="flash-btn"
+onclick="showFlashCard('${word}')">
+🎴 Flash Card
+</button>
+
+<button class="delete-btn"
+onclick="deleteWord('${word}')">
+🗑 Delete
+</button>
+
+</div>
+
+</div>
+`;
+toast("✅ Word Added");
+
+loadWords();
+
 
  }catch(e){
 
@@ -1034,7 +2298,7 @@ async function loadWords(){
  );
 
  updateProgress();
-
+ updateCounts();
  showRevision();
  generateQuiz();
 }
@@ -1071,48 +2335,149 @@ function changeRevisionMode(){
 }
 
 function showRevision(){
+
  if(!allWords.length){
-  output.innerText="No words";
+  output.innerHTML="No words";
   return;
  }
 
- let sorted = [];
+ let sorted=[];
 
- // 🔤 ALPHABET MODE (DEFAULT)
-  if(revisionMode==="alpha"){
- sorted=[...allWords].sort((a,b)=>
- (a.word || "").toLowerCase().localeCompare((b.word || "").toLowerCase())
-);
+ // 🔤 Alphabet
+ if(revisionMode==="alpha"){
+
+  sorted=[...allWords].sort((a,b)=>
+   (a.word||"")
+   .localeCompare(b.word||"")
+  );
  }
 
- //   🧠 ANKI MODE 
+ // 🧠 Anki
  else if(revisionMode==="anki"){
-  sorted=[...allWords].sort((a,b)=>(a.level||0)-(b.level||0));
 
+  sorted=[...allWords]
+  .sort((a,b)=>
+   (a.level||0)-(b.level||0)
+  );
  }
 
-// 🕒 INPUT ORDER (FIXED)
-else{
-  sorted=[...allWords].sort((a,b)=>(a.createdAt||0)-(b.createdAt||0));
-}
+ // 🕒 Input
+ else{
 
-let t="";
+  sorted=[...allWords]
+  .sort((a,b)=>
+   (b.createdAt||0)-(a.createdAt||0)
+  );
+ }
 
-for(let i=0;i<Math.min(4,sorted.length);i++){
-
- let w=sorted[(revIndex+i)%sorted.length];
-
- t+=`
- <div class="word-card">
-   <h3>${cap(w.word)}</h3>
-   <p>${w.meaning}</p>
-   <p>${w.trans}</p>
- </div>
+ let html=`
+ <div class="revisionGrid">
  `;
-}
 
-output.innerHTML=t;
+ for(let i=0;i<Math.min(4,sorted.length);i++){
 
+  let w=
+  sorted[(revIndex+i)%sorted.length];
+
+  html+=`
+
+  <div class="revCard">
+
+  <div class="revTop">
+
+  <h3>
+  ${w.favorite ? "⭐ " : ""}
+  ${cap(w.word)}
+  </h3>
+
+  ${
+  revisionSettings.pronunciation
+  ?
+  `
+  <button class="speakBtn"
+  onclick="speakWord('${w.word}')">
+  🔊
+  </button>
+  `
+  :
+  ""
+  }
+
+  </div>
+
+  <p>${w.meaning}</p>
+
+  <p>
+  🌐 ${w.trans || ""}
+  </p>
+
+  ${
+  revisionSettings.synonyms
+  ?
+  `
+  <p>
+  🔁 Synonyms:
+  ${
+   (w.synonyms||[])
+   .slice(0,4)
+   .join(", ")
+   || "None"
+  }
+  </p>
+  `
+  :
+  ""
+  }
+
+  ${
+  revisionSettings.antonyms
+  ?
+  `
+  <p>
+  ❌ Antonyms:
+  ${
+   (w.antonyms||[])
+   .slice(0,4)
+   .join(", ")
+   || "None"
+  }
+  </p>
+  `
+  :
+  ""
+  }
+
+  ${
+  revisionSettings.sentence
+  ?
+  `
+  <p>
+  📝 ${w.usage || ""}
+  </p>
+  `
+  :
+  ""
+  }
+
+  ${
+  revisionSettings.memory
+  ?
+  `
+  <p>
+  🧠 ${w.memoryTip || ""}
+  </p>
+  `
+  :
+  ""
+  }
+
+  </div>
+  `;
+ }
+
+ html+=`</div>`;
+
+ output.innerHTML=html;
 }
 
 
@@ -1287,9 +2652,195 @@ function sanitize(text=''){
  return text.replace(/[<>]/g,'').trim();
 }
 
+function speakWord(word){
+
+ let speech =
+ new SpeechSynthesisUtterance(word);
+
+ speech.lang="en-US";
+
+ speech.rate=0.9;
+
+ window.speechSynthesis.speak(speech);
+}
 
 function cap(w){return w.charAt(0).toUpperCase()+w.slice(1);}
-function toggleDark(){document.body.classList.toggle("dark");}
+
+
+async function showTodayHistory(){
+
+ let snap =
+ await db.collection("users")
+ .doc(userId)
+ .collection("words")
+ .get();
+
+ let now = Date.now();
+
+ popupWords=[];
+
+ snap.forEach(d=>{
+
+  let w=d.data();
+
+  if(now-(w.createdAt||0)
+  <=86400000){
+
+   popupWords.push(w);
+  }
+ });
+
+ renderPopupWords(
+  "📅 Today History",
+  popupWords
+ );
+}
+
+async function showFavorites(){
+
+ let snap =
+ await db.collection("users")
+ .doc(userId)
+ .collection("words")
+ .where("favorite","==",true)
+ .get();
+
+ popupWords=[];
+
+ snap.forEach(d=>{
+  popupWords.push(d.data());
+ });
+
+ renderPopupWords(
+  "⭐ Favourite Words",
+  popupWords
+ );
+}
+
+function renderPopupWords(title,words){
+
+ document.getElementById("popupTitle")
+ .innerText=title;
+
+ document.getElementById("popupScreen")
+ .classList.remove("hidden");
+
+ let html="";
+
+ if(!words.length){
+
+  html=`
+  <p>No words found</p>
+  `;
+ }
+
+ words.forEach(w=>{
+
+  html+=`
+
+  <div class="popupWord">
+
+  <h3>
+  ${w.favorite ? "⭐ " : ""}
+  ${cap(w.word)}
+  </h3>
+
+  <p>
+  📘 ${w.meaning}
+  </p>
+
+  <p>
+  🌐 ${w.trans || ""}
+  </p>
+
+  </div>
+  `;
+ });
+
+ document.getElementById("popupContent")
+ .innerHTML=html;
+}
+
+function closePopup(){
+
+ document.getElementById("popupScreen")
+ .classList.add("hidden");
+}
+
+function filterPopupWords(){
+
+ let val=
+ document.getElementById("popupSearch")
+ .value
+ .toLowerCase();
+
+ let filtered=
+ popupWords.filter(w=>
+
+  (w.word||"")
+  .toLowerCase()
+  .includes(val)
+
+ );
+
+ renderPopupWords(
+  document.getElementById("popupTitle")
+  .innerText,
+  filtered
+ );
+}
+function toggleDark(){
+
+document.body.classList.toggle("dark");
+
+let active =
+document.body.classList.contains("dark");
+
+localStorage.setItem(
+"darkMode",
+active
+);
+
+let btn =
+document.getElementById("darkModeBtn");
+
+if(active){
+btn.innerHTML="✅ Dark Mode";
+}else{
+btn.innerHTML="🌙 Dark Mode";
+}
+}
+
+async function loadUserInfo(){
+
+ let doc =
+ await db.collection("users")
+ .doc(userId)
+ .get();
+
+ let data=doc.data() || {};
+
+ document.getElementById("menuUsername")
+ .innerText =
+ data.username || "No Username";
+
+ document.getElementById("menuEmail")
+ .innerText =
+ data.email || auth.currentUser.email;
+}
+
+function speakWord(word){
+
+let speech =
+new SpeechSynthesisUtterance(word);
+
+speech.lang="en-US";
+
+speech.rate=0.9;
+
+window.speechSynthesis.speak(speech);
+
+}
 
 // 🧠 MODE INSTRUCTION
 document.getElementById("mode").addEventListener("change", ()=>{
@@ -1336,7 +2887,20 @@ function detectDevice(){
 }
 
 detectDevice();
+if(localStorage.getItem("darkMode")==="true"){
+
+document.body.classList.add("dark");
+
+let btn =
+document.getElementById("darkModeBtn");
+
+if(btn){
+btn.innerHTML="✅ Dark Mode";
+}
+}
 window.addEventListener("resize", detectDevice);
+
+// ================= MENU =================
 
 function toggleMenu(){
 
@@ -1347,7 +2911,189 @@ function toggleMenu(){
  .classList.toggle("hidden");
 }
 
-</script>
 
+// ================= MENU BOX =================
+
+function toggleMenuBox(id){
+
+ document.getElementById(id)
+ .classList.toggle("hidden");
+}
+
+
+// ================= BACKUP SELECT =================
+
+function selectBackup(btn,freq){
+
+ setBackupFrequency(freq);
+
+ let all =
+ btn.parentElement.querySelectorAll("button");
+
+ all.forEach(b=>{
+   b.innerText=b.innerText.replace("✔ ","");
+ });
+
+ btn.innerText="✔ "+btn.innerText;
+}
+
+
+// ================= SETTINGS =================
+
+function toggleSetting(btn,key){
+
+ let active =
+ btn.dataset.active==="true";
+
+ active = !active;
+
+ btn.dataset.active = active;
+
+ if(active){
+
+   if(!btn.innerText.startsWith("✔")){
+     btn.innerText="✔ "+btn.innerText;
+   }
+
+ }else{
+
+   btn.innerText =
+   btn.innerText.replace("✔ ","");
+ }
+
+ localStorage.setItem(
+   "setting_"+key,
+   active
+ );
+
+ // LIVE UPDATE
+
+ if(key==="pronounce")
+ revisionSettings.pronunciation=active;
+
+ if(key==="synonyms")
+ revisionSettings.synonyms=active;
+
+ if(key==="antonyms")
+ revisionSettings.antonyms=active;
+
+ if(key==="sentence")
+ revisionSettings.sentence=active;
+
+ if(key==="memory")
+ revisionSettings.memory=active;
+
+ showRevision();
+}
+
+
+</script>
+<!-- ================= FLASHCARD PRO ================= -->
+
+<div id="flashModal" class="hidden">
+
+<div class="flashOverlay"
+onclick="closeFlashCard()"></div>
+
+<div class="flashWrap">
+
+<button class="flashClose"
+onclick="closeFlashCard()">
+✖
+</button>
+
+<div class="flashCard"
+onclick="flipFlashCard()">
+
+<div class="flashInner"
+id="flashInner">
+
+<!-- FRONT -->
+
+<div class="flashFront">
+
+<img id="flashImage"
+src=""
+alt="flash">
+
+<h1 id="flashWord"></h1>
+
+<button class="flashSpeak"
+onclick="event.stopPropagation(); speakWord(currentFlashWord)">
+🔊
+</button>
+
+</div>
+
+<!-- BACK -->
+
+<div class="flashBack">
+
+<h2>Meaning</h2>
+
+<p id="flashMeaning"></p>
+
+<h2>Translation</h2>
+
+<p id="flashTrans"></p>
+
+<h2>Memory Trick</h2>
+
+<p id="flashMemory"></p>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="flashControls">
+
+<button onclick="prevFlash()">
+⬅ Prev
+</button>
+
+<button onclick="nextFlash()">
+Next ➡
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+<!-- ================= POPUP SCREEN ================= -->
+
+<div id="popupScreen" class="hidden">
+
+<div class="popupOverlay"
+onclick="closePopup()"></div>
+
+<div class="popupBox">
+
+<div class="popupTop">
+
+<h2 id="popupTitle">
+Popup
+</h2>
+
+<button class="closePopupBtn"
+onclick="closePopup()">
+✖
+</button>
+
+</div>
+
+<input id="popupSearch"
+placeholder="Search..."
+oninput="filterPopupWords()">
+
+<div id="popupContent"></div>
+
+</div>
+
+</div>
 </body>
 </html>
